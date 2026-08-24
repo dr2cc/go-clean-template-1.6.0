@@ -23,6 +23,7 @@ func New(r TranslationRepo, w TranslationWebAPI) *TranslationUseCase {
 
 // History - getting translate history from store.
 func (uc *TranslationUseCase) History(ctx context.Context) ([]entity.Translation, error) {
+	// 📍 context- управление временем жизни операций (обращение к db).
 	translations, err := uc.repo.GetHistory(ctx)
 	if err != nil {
 		return nil, fmt.Errorf("TranslationUseCase - History - s.repo.GetHistory: %w", err)
@@ -37,7 +38,7 @@ func (uc *TranslationUseCase) Translate(ctx context.Context, t entity.Translatio
 	if err != nil {
 		return entity.Translation{}, fmt.Errorf("TranslationUseCase - Translate - s.webAPI.Translate: %w", err)
 	}
-
+	// 📍 context- управление временем жизни операций (обращение к db).
 	err = uc.repo.Store(ctx, translation)
 	if err != nil {
 		return entity.Translation{}, fmt.Errorf("TranslationUseCase - Translate - s.repo.Store: %w", err)

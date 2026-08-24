@@ -27,6 +27,9 @@ type historyResponse struct {
 
 func (r *translationRoutes) getHistory() server.CallHandler {
 	return func(_ *amqp.Delivery) (interface{}, error) {
+		// 📍 Здесь для управления временем жизни операций используем context.
+		// Цель- "походы в базу данных" (в translations, err := uc.repo.GetHistory(ctx)
+		// и err = uc.repo.Store(ctx, translation)).
 		translations, err := r.translationUseCase.History(context.Background())
 		if err != nil {
 			return nil, fmt.Errorf("amqp_rpc - translationRoutes - getHistory - r.translationUseCase.History: %w", err)
